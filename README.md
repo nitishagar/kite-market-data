@@ -31,3 +31,20 @@ https://nitishagar.github.io/kite-market-data/
 
 > Data-access code will be added incrementally. For now this repo exists to
 > reserve the name and provide a stable public redirect URL for the Kite app.
+
+## Security — credentials
+
+The Kite Connect **API key** and **API secret** are private. This repo is
+public, so credentials must never be committed.
+
+- All secrets are read from environment variables (`KITE_API_KEY`,
+  `KITE_API_SECRET`, optional `KITE_ACCESS_TOKEN`).
+- Copy `.env.example` to `.env`, fill in real values, and keep `.env` local
+  only — it is gitignored.
+- `.env`, `*.key`, `*.pem`, and `secrets/` are all ignored by `.gitignore`.
+- GitHub **push protection** and **secret scanning** are enabled, so any
+  accidental attempt to push a recognized secret is blocked.
+
+If a credential is ever exposed, rotate it immediately in
+[developers.kite.trade](https://developers.kite.trade/) and treat it as
+compromised.
